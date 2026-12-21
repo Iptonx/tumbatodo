@@ -1,0 +1,52 @@
+:root { --crema: #fff1d0; --tinta: #1d1410; --rojo: #d92a21; font-family: 'Familjen Grotesk', sans-serif; font-weight: 700; color: var(--crema); background: #06352a; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; }
+#escena { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; cursor: crosshair; }
+body:not([data-estado=lista]) #escena { cursor: default; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+h2, #cuenta, .fuerte { font-family: 'Chango', sans-serif; font-weight: 400; }
+
+#cuenta { position: fixed; top: max(14px, env(safe-area-inset-top)); left: 22px; font-size: clamp(2.2rem, 7vw, 4.6rem); line-height: 1; pointer-events: none; opacity: 0; transition: opacity .3s; }
+[data-estado=cayendo] #cuenta, [data-estado=rebobina] #cuenta { opacity: 1; }
+#aviso { position: fixed; top: max(14px, env(safe-area-inset-top)); left: 50%; translate: -50% 0; width: max-content; max-width: calc(100vw - 32px); padding: 9px 16px; border-radius: 8px; background: var(--tinta); text-align: center; text-wrap: balance; pointer-events: none; transition: opacity .3s; }
+#aviso.fuera, body:not([data-estado=lista]) #aviso { opacity: 0; }
+
+#revelado { position: fixed; top: max(12px, env(safe-area-inset-top)); left: 0; right: 0; text-align: center; pointer-events: none; animation: caer .5s cubic-bezier(.3, 1.5, .5, 1); }
+#revelado { display: grid; justify-items: center; }
+#revelado h2, #revelado p { background: var(--tinta); }
+#revelado p { border-radius: 0 0 8px 8px; }
+#revelado h2 { border-radius: 8px; font-size: clamp(1.5rem, 4vw, 2.5rem); line-height: 1.05; text-wrap: balance; padding: 6px 20px 8px; max-width: calc(100vw - 24px); overflow-wrap: anywhere; }
+#revelado p { margin: 0 16px; padding: 3px 16px 7px; text-wrap: balance; }
+@keyframes caer { from { transform: rotate(-5deg) translateY(-60px); opacity: 0; } }
+
+footer { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 14px max(18px, env(safe-area-inset-bottom)); display: grid; justify-items: center; gap: 10px; pointer-events: none; transition: translate .35s, opacity .35s, visibility .35s; }
+[data-estado=cayendo] footer, [data-estado=rebobina] footer { translate: 0 110%; opacity: 0; visibility: hidden; }
+footer button, footer label { pointer-events: auto; }
+.fila { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+button { font: inherit; color: var(--tinta); background: var(--crema); border: 0; border-radius: 7px; min-height: 44px; padding: 0 15px; cursor: pointer; box-shadow: 0 5px 0 #b98f52; transition: transform .1s, box-shadow .1s; }
+button:hover { background: #fff; }
+button:active { transform: translateY(4px); box-shadow: 0 1px 0 #b98f52; }
+button:focus-visible, input:focus-visible { outline: 3px solid #ffc527; outline-offset: 3px; }
+button.fuerte { background: var(--rojo); color: #fff; font-size: 1.15rem; min-height: 50px; padding: 0 22px; box-shadow: 0 5px 0 #8f1410; }
+button.fuerte:hover { background: #ea3a30; }
+button.fuerte:active { box-shadow: 0 1px 0 #8f1410; }
+button[aria-pressed=false] { text-decoration: line-through; background: #cdbb92; }
+[hidden] { display: none !important; }
+body:not([data-estado=caida]) :is(#tiempo, #guardar), [data-estado=caida] #borrar { display: none; }
+#tiempo { display: flex; align-items: center; gap: 12px; background: var(--tinta); border-radius: 7px; padding: 0 16px; }
+#tiempo input { width: min(46vw, 380px); accent-color: #ffc527; height: 44px; }
+
+dialog { margin: auto; width: min(430px, calc(100vw - 32px)); border: 0; border-radius: 12px; padding: 24px; background: var(--crema); color: var(--tinta); box-shadow: 0 10px 0 #b98f52; }
+dialog::backdrop { background: #06261ecc; }
+dialog h2 { font-size: 1.5rem; margin-bottom: 12px; }
+dialog label { display: grid; gap: 8px; }
+dialog input { font: inherit; font-size: 1.15rem; padding: 12px; border: 3px solid var(--tinta); border-radius: 7px; background: #fff; color: inherit; width: 100%; }
+dialog .fila { margin-top: 18px; justify-content: flex-start; }
+dialog button:not(.fuerte) { background: #ead6a8; }
+
+@media (max-width: 560px) {
+  .fila { gap: 9px 7px; }
+  footer button { padding: 0 11px; font-size: .92rem; }
+  footer button.fuerte { width: 100%; font-size: 1.15rem; }
+}
+@media (prefers-reduced-motion: reduce) { #revelado { animation: none; } footer { transition: none; } }

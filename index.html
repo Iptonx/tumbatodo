@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b4a3b">
+<title>Tumbatodo</title>
+</head>
+<body data-estado="lista">
+<canvas id="escena" aria-label="Mesa con miles de fichas de dominó de pie"></canvas>
+<h1 class="oculto">Tumbatodo</h1>
+<p id="cuenta" aria-hidden="true"></p>
+<p id="aviso" role="status">Toca una ficha para empujarla, o dibuja otro camino sobre la mesa</p>
+
+<div id="revelado" hidden>
+  <h2 id="nombre"></h2>
+  <p id="total"></p>
+</div>
+
+<footer>
+  <label id="tiempo">Tiempo <input id="hora" type="range" min="0" max="1" step="0.001" value="1"></label>
+  <div class="fila">
+    <button id="principal" class="fuerte">¡Tumba!</button>
+    <button id="otro">Otro mural</button>
+    <button id="foto">Tu foto</button>
+    <button id="texto">Tu mensaje</button>
+    <button id="borrar">Borrar camino</button>
+    <button id="guardar">Guardar imagen</button>
+    <button id="sonido" aria-pressed="true">Sonido</button>
+  </div>
+</footer>
+<input id="archivo" type="file" accept="image/*" hidden>
+
+<dialog id="escribir" aria-labelledby="t-escribir">
+  <form method="dialog">
+    <h2 id="t-escribir">Esconde un mensaje</h2>
+    <label>Aparecerá cuando caigan las fichas
+      <input id="mensaje" maxlength="28" autocomplete="off" placeholder="Feliz cumple Ana"></label>
+    <div class="fila">
+      <button class="fuerte" value="si">Esconderlo</button>
+      <button value="no">Cancelar</button>
+    </div>
+  </form>
+</dialog>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
