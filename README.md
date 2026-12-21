@@ -4,6 +4,8 @@ Más de 7 000 fichas de dominó paradas sobre una mesa. Empujas una, corre la ca
 
 Juguete 3D para el navegador, hecho con [Three.js](https://threejs.org).
 
+**[▶ Abrirlo ahora](https://iptonx.github.io/tumbatodo/)** (en computadora o celular, sin instalar nada)
+
 ![Mesa con las fichas de pie que forman la palabra Tumbatodo](docs/inicio.jpg)
 
 ## Cómo cae
