@@ -11,11 +11,14 @@ Juguete 3D para el navegador, hecho con [Three.js](https://threejs.org).
 | La cámara persigue la cadena | El dibujo aparece ficha por ficha |
 | --- | --- |
 | ![Fichas de colores cayendo en curva](docs/cadena.jpg) | ![Mural a medio caer](docs/mitad.jpg) |
-| **Seis murales: este es el de la llama** | **O escondes tu propio mensaje** |
-| ![Mural de una llama](docs/llama.jpg) | ![Mural que dice Feliz cumple Ana](docs/mensaje.jpg) |
+| **Hay de todo: un ovni robándose una vaca** | **Un pulpo pianista** |
+| ![Mural de un ovni con una vaca](docs/ovni.jpg) | ![Mural de un pulpo tocando piano](docs/pulpo.jpg) |
+| **Un tiburón con hambre** | **O tu propio mensaje** |
+| ![Mural de un tiburón](docs/tiburon.jpg) | ![Mural que dice Feliz cumple Ana](docs/mensaje.jpg) |
 
 ## Qué puedes hacer
 
+- **Descubrir 25 murales:** salen barajados y no se repiten hasta que los viste todos. Uno es un caleidoscopio que cada vez sale distinto.
 - **Empujar cualquier ficha:** tócala o usa el botón ¡Tumba!
 - **Dibujar tu camino:** arrastra el mouse o el dedo sobre la mesa. Si termina cerca de la ficha roja, se conecta solo.
 - **Esconder una foto o un mensaje:** la foto no se sube a ningún lado, se queda en tu equipo.
@@ -45,7 +48,8 @@ npm run build   # deja todo en dist/index.html
 | --- | --- |
 | `src/main.js` | Mesa, caminos, cámara y controles |
 | `src/fichas.js` | Las fichas y la caída en cadena |
-| `src/murales.js` | Los dibujos, la foto y el mensaje |
+| `src/dibujos.js` | Los 25 dibujos escondidos |
+| `src/murales.js` | Pasa un dibujo, foto o mensaje a colores de fichas |
 | `src/sonido.js` | Marimba y lluvia |
 
 ## Otras webs de la serie
