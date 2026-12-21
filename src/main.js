@@ -65,7 +65,19 @@ const aro = new THREE.Mesh(new THREE.RingGeometry(2.1, 2.5, 40).rotateX(-PI / 2)
 aro.position.set(0, .04, ZC);
 escena.add(aro);
 
-let mural = { nombre: D.MURALES[0].nombre, i: 0 };
+// Los murales salen barajados y ninguno se repite hasta haberlos visto todos, aunque se cierre la página
+let vistos = [];
+try { vistos = JSON.parse(localStorage.getItem('tumbatodo-vistos')) || []; } catch { /* sin memoria no pasa nada */ }
+function sortear() {
+  const todos = D.MURALES.map(m => m.nombre), ultimo = vistos.at(-1);
+  let quedan = todos.filter(n => !vistos.includes(n));
+  if (!quedan.length) { vistos = []; quedan = todos.filter(n => n !== ultimo); }
+  const nombre = quedan[floor(random() * quedan.length)];
+  vistos.push(nombre);
+  try { localStorage.setItem('tumbatodo-vistos', JSON.stringify(vistos)); } catch { /* igual */ }
+  return { nombre, i: todos.indexOf(nombre) };
+}
+let mural = sortear(), titulo = true; // titulo: las fichas de pie dicen TUMBA TODO
 function vestir(frente, espalda) { // cambia lo que se ve de pie y lo que aparece al caer
   const a = frente && D.repartir(frente), b = espalda && D.repartir(espalda);
   campo.forEach((f, i) => {
@@ -158,7 +170,7 @@ function levantar() {
   poner('lista');
 }
 function cambiar(nuevo, hoja, aviso) { // levanta todo y esconde otro dibujo
-  rebobinar(() => { mural = nuevo; vestir(D.pintarFrente('?'), hoja); if (!trazos.length) caminoInicial(); sucio = true; avisar(aviso); });
+  rebobinar(() => { mural = nuevo; titulo = false; vestir(D.pintarFrente('?'), hoja); if (!trazos.length) caminoInicial(); sucio = true; avisar(aviso); });
 }
 
 // ---------- Cámara ----------
@@ -329,12 +341,11 @@ for (const t of ['pointerup', 'pointercancel']) lienzo.addEventListener(t, e => 
   if (f) tumbar(f);
 });
 
-let siguiente = 0;
 $('principal').onclick = () => estado === 'caida' ? rebobinar() : tumbar();
 $('otro').onclick = () => {
   S.despertar();
-  siguiente = (siguiente + 1) % D.MURALES.length;
-  cambiar({ nombre: D.MURALES[siguiente].nombre, i: siguiente }, D.pintarMural(siguiente), 'Hay otro dibujo escondido. ¿Cuál será?');
+  const m = sortear();
+  cambiar(m, D.pintarMural(m.i), 'Hay otro dibujo escondido. ¿Cuál será?');
 };
 $('foto').onclick = () => $('archivo').click();
 $('archivo').onchange = async e => {
@@ -368,11 +379,11 @@ addEventListener('resize', encuadrar);
 // ---------- Inicio ----------
 encuadrar();
 Object.assign(cam, vistas.mesa);
-vestir(D.pintarFrente('TUMBA TODO'), D.pintarMural(0));
+vestir(D.pintarFrente('TUMBA TODO'), D.pintarMural(mural.i));
 caminoInicial();
-document.fonts.load('40px Chango').then(() => { if (mural.i === 0) { vestir(D.pintarFrente('TUMBA TODO')); sucio = true; } }, () => {});
+document.fonts.load('40px Chango').then(() => { if (titulo) { vestir(D.pintarFrente('TUMBA TODO')); sucio = true; } }, () => {});
 setTimeout(() => $('aviso').classList.add('fuera'), 9000);
-if (import.meta.env.DEV) window.juego = { tumbar, paso, dibujar, renderer, camara, F, D, V, ver: () => ({ estado, reloj, fin, van, caen: orden.length, total: F.fichas.length, camino: cuantas(), trazos: trazos.length, tMeta, tri: renderer.info.render.triangles }) };
+if (import.meta.env.DEV) window.juego = { mural: () => mural.nombre, cambiar, tumbar, paso, dibujar, renderer, camara, F, D, V, ver: () => ({ estado, reloj, fin, van, caen: orden.length, total: F.fichas.length, camino: cuantas(), trazos: trazos.length, tMeta, tri: renderer.info.render.triangles }) };
 let antes = performance.now();
 renderer.setAnimationLoop(ahora => {
   const dt = min(.05, max(.001, (ahora - antes) / 1000));
